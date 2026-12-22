@@ -177,6 +177,10 @@
                 <version>${maven-surefire-plugin.version}</version>
                 <configuration>
                     <reuseForks>false</reuseForks>
+                    <systemPropertyVariables>
+                        <!-- Selenium's tracing needs a newer OpenTelemetry than Keycloak's jars bring -->
+                        <webdriver.remote.enableTracing>false</webdriver.remote.enableTracing>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
             <plugin>
