@@ -100,7 +100,7 @@ Crypto API, which only works in a secure context.
 With Docker:
 
 ```dockerfile
-FROM quay.io/keycloak/keycloak:26.8.2
+FROM quay.io/keycloak/keycloak:26.8.4
 COPY keycloak-captcha-*.jar /opt/keycloak/providers/
 RUN /opt/keycloak/bin/kc.sh build
 ```
@@ -147,7 +147,7 @@ mvn package -DskipTests   # or download the jar from the releases
 docker run --rm -p 8080:8080 \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
   -v "$PWD"/target/keycloak-captcha-1.0.0-SNAPSHOT.jar:/opt/keycloak/providers/keycloak-captcha.jar \
-  quay.io/keycloak/keycloak:26.8.2 start-dev
+  quay.io/keycloak/keycloak:26.8.4 start-dev
 ```
 
 1. Open http://localhost:8080/admin (`admin` / `admin`), create a realm `demo` and a user with a password.
